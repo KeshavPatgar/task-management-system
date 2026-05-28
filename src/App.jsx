@@ -1,48 +1,38 @@
-import { useState,useEffect } from 'react';
-import Taskform from './Components/Taskform'
-import Tasklist from './Components/Tasklist'
-import Progresstracker from './Components/Progresstracker'
-import './Style.css'
+import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { ToastProvider } from './components/ui/ToastProvider';
+import { AuthProvider } from './features/auth/useAuth';
+import { ProtectedRoute } from './app/ProtectedRoute';
+import { DashboardLayout } from './layouts/DashboardLayout';
+import DashboardPage from './pages/DashboardPage';
+import AuthShell from './pages/AuthShell';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+
+const router = createBrowserRouter([
+  {
+    element: <AuthShell />,
+    children: [
+      { path: '/login', element: <LoginPage /> },
+      { path: '/register', element: <RegisterPage /> },
+    ],
+  },
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        element: <DashboardLayout />,
+        children: [{ path: '/', element: <DashboardPage /> }],
+      },
+    ],
+  },
+]);
 
 export default function App() {
-  const [tasks, setTasks] = useState([]);
-
-  useEffect(()=>{
-    localStorage.setItem("tasks",JSON.stringify(tasks));
-  });
-
-  const addTask = (task)=>{
-    setTasks([...tasks, task])
-  }
-
-  const updateTask = (updatedTask, index) => {
-    const newtask = [...tasks];
-    newtask[index] = updatedTask;
-    setTasks(newtask);
-  }
-  const deleteTask = (index) => {
-    setTasks(tasks.filter((_, i) => i != index ))
-  }
-
-  const clearTasks = () => {
-    setTasks([]);
-  }
   return (
-    <div>
-      <header>
-        <h1>TaskMan</h1>
-        <p><i>Your friendly Task Manager</i></p>
-      </header>
-
-      <Taskform addTask = {addTask}/>
-      <Tasklist tasks = {tasks}
-       updateTask = {updateTask} 
-       deleteTask = {deleteTask}/>
-      <Progresstracker tasks = {tasks}/>
-
-      {tasks.length>0 && (<button className='clear-btn'
-      onClick={clearTasks}>clear All Tasks</button>)}
-      
-    </div>
-  )
+    <AuthProvider>
+      <ToastProvider>
+        <RouterProvider router={router} />
+      </ToastProvider>
+    </AuthProvider>
+  );
 }

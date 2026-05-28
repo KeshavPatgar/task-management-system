@@ -1,16 +1,30 @@
-# React + Vite
+# TaskMan (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, premium-feeling Task Management System with a clean SaaS dashboard UI.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Auth (local demo)**: Register/Login + protected routes (stored in `localStorage`)
+- **Task CRUD**: Create/Edit/Delete tasks with validation
+- **Kanban board**: Drag & drop between columns + reorder in a column
+- **Search + filters**: Query, status, priority, category
+- **Progress tracking**: Progress card + celebration confetti when you reach 100%
+- **Dark mode**: Persisted theme (class-based)
+- **Toasts + confirmation dialogs**: User feedback + safe destructive actions
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run dev
+npm run lint
+npm run build
+npm run preview
+```
 
-## Expanding the ESLint configuration
+## Architecture (high level)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/pages/`: route-level pages (Dashboard, Login, Register)
+- `src/layouts/`: app shell (sidebar/topbar layout)
+- `src/features/`: feature modules (`auth`, `tasks`)
+- `src/components/ui/`: reusable UI primitives (Button, Modal, Toast, etc.)
+- `src/lib/`: small utilities (className merge, storage helpers)
