@@ -1,4 +1,4 @@
-# TaskMan (React + Vite)
+# Task Management System (React + Vite)
 
 A modern, premium-feeling Task Management System with a clean SaaS dashboard UI.
 
